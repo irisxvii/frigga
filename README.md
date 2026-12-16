@@ -13,3 +13,7 @@
 | PATCH | `/api/monitors/:id` | Update monitor settings |
 | PATCH | `/api/monitors/:id/toggle` | Pause/resume monitor |
 | DELETE | `/api/monitors/:id` | Delete monitor |
+| GET | `/api/analytics/overview` | Get monitor overview statistics |
+| GET | `/api/analytics/uptime` | Get uptime statistics (24h or 7d) |
+| GET | `/api/analytics/response-times` | Get response-time history |
+| GET | `/api/analytics/incidents` | Get incident history and downtime |
