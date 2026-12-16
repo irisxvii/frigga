@@ -2,7 +2,7 @@ import app from "./app.js";
 import "dotenv/config";
 
 import connectDB from "./config/db.js";
-import { startMonitorScheduler } from "./services/monitor-scheduler.service.js";
+import { startMonitorScheduler } from "./workers/monitor.scheduler.js";
 
 const PORT = process.env.PORT || 5000;
 
