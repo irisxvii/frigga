@@ -82,5 +82,12 @@ npm run dev
 With the default Vite and backend ports, open the client at `http://localhost:5173`; the API is at `http://localhost:5000/api`. The API health endpoint is `http://localhost:5000/api/health`.
 
 ## Screenshots
+<img width="1845" height="940" alt="image" src="https://github.com/user-attachments/assets/be13fa9a-d72f-4778-ad2b-74606eb50d95" />
+<img width="1863" height="942" alt="image" src="https://github.com/user-attachments/assets/9cd031f9-9f8b-40be-bf85-3421b6fd6b63" />
+<img width="1862" height="935" alt="image" src="https://github.com/user-attachments/assets/727c7ee6-e22c-4ba7-ade4-ae24f6fbbdfc" />
+
 
 ## AI Development Experience - Code0
+- Used Code0 to review URL validation for SSRF risks. It verified private IP blocking, DNS pinning and redirect protection, and identified an IPv6 handling issue. Reviewed findings manually.
+- Reviewed analytics calculations and aggregation logic. Identified issues involving monitor deletion, incident duration and time-period calculations. Fixed em all! 
+- Used Code0 to inspect the monitor and incident APIs for potential edge cases, including invalid monitor IDs, deletion of monitors with associated records, and incident consistency. I reviewed the suggested issues against the controllers and database models and used them to guide further testing.
