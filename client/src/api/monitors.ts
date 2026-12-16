@@ -2,7 +2,7 @@ import api from "./client";
 
 export const getMonitors = async () => {
   const { data } = await api.get("/monitors");
-  return data.data;
+  return data.monitors;
 };
 
 export const createMonitor = async (monitor: {

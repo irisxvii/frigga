@@ -6,7 +6,6 @@ import {
   Globe,
   ChartNoAxesCombined,
   AlertTriangle,
-  Settings,
   LogOut,
 } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
