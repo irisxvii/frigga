@@ -184,6 +184,7 @@ export const getUptime = async (req, res, next) => {
   }
 };
 
+
 // GET /api/analytics/response-times?period=24h
 export const getResponseTimes = async (req, res, next) => {
   try {
@@ -193,7 +194,9 @@ export const getResponseTimes = async (req, res, next) => {
     const ownerId = new mongoose.Types.ObjectId(req.user.id);
     const start = getPeriodStart(period);
 
-    const monitorIds = await Monitor.find({ owner: ownerId }).distinct("_id");
+    const monitorIds = await Monitor.find({
+      owner: ownerId,
+    }).distinct("_id");
 
     const results = await CheckResult.aggregate([
       {
@@ -209,26 +212,39 @@ export const getResponseTimes = async (req, res, next) => {
           _id: {
             $dateTrunc: {
               date: "$checkedAt",
-              unit: period === "24h" ? "hour" : "day",
+              unit: period === "24h" ? "minute" : "hour",
+              binSize: period === "24h" ? 5 : 1,
             },
           },
-          averageResponseTimeMs: { $avg: "$responseTimeMs" },
-          minimumResponseTimeMs: { $min: "$responseTimeMs" },
-          maximumResponseTimeMs: { $max: "$responseTimeMs" },
-          checks: { $sum: 1 },
+          averageResponseTimeMs: {
+            $avg: "$responseTimeMs",
+          },
+          minimumResponseTimeMs: {
+            $min: "$responseTimeMs",
+          },
+          maximumResponseTimeMs: {
+            $max: "$responseTimeMs",
+          },
+          checks: {
+            $sum: 1,
+          },
         },
       },
       {
         $project: {
           _id: 0,
           timestamp: "$_id",
-          averageResponseTimeMs: { $round: ["$averageResponseTimeMs", 2] },
+          averageResponseTimeMs: {
+            $round: ["$averageResponseTimeMs", 2],
+          },
           minimumResponseTimeMs: 1,
           maximumResponseTimeMs: 1,
           checks: 1,
         },
       },
-      { $sort: { timestamp: 1 } },
+      {
+        $sort: { timestamp: 1 },
+      },
     ]);
 
     res.json({
@@ -242,7 +258,6 @@ export const getResponseTimes = async (req, res, next) => {
     next(error);
   }
 };
-
 
 // GET /api/analytics/incidents
 export const getIncidents = async (req, res, next) => {

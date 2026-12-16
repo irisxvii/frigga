@@ -1,8 +1,8 @@
 
 import {
   ResponsiveContainer,
-  AreaChart,
-  Area,
+  LineChart,
+  Line,
   XAxis,
   YAxis,
   Tooltip,
@@ -12,65 +12,107 @@ import {
 type Point = {
   timestamp: string;
   averageResponseTimeMs: number;
+  minimumResponseTimeMs?: number;
+  maximumResponseTimeMs?: number;
+  checks: number;
 };
 
-export default function ResponseChart({ data }: { data: Point[] }) {
-  const points = data.map((point) => ({
-    ...point,
-    time: new Date(point.timestamp).toLocaleTimeString([], {
-      hour: "2-digit",
-      minute: "2-digit",
-    }),
-  }));
+function formatTime(timestamp: string) {
+  return new Date(timestamp).toLocaleTimeString([], {
+    hour: "2-digit",
+    minute: "2-digit",
+  });
+}
+
+function CustomTooltip({ active, payload }: any) {
+  if (!active || !payload?.length) return null;
+
+  const point = payload[0].payload;
+
+  return (
+    <div className="response-tooltip">
+      <span>{formatTime(point.timestamp)}</span>
+      <strong>
+        {Number(point.averageResponseTimeMs).toFixed(1)} ms
+      </strong>
+      <small>{point.checks} checks</small>
+    </div>
+  );
+}
+
+export default function ResponseChart({
+  data,
+}: {
+  data: Point[];
+}) {
+  const points = [...data].sort(
+    (a, b) =>
+      new Date(a.timestamp).getTime() -
+      new Date(b.timestamp).getTime()
+  );
 
   return (
     <div className="chart-container">
       {points.length === 0 ? (
-        <div className="empty-chart">No response-time data recorded yet.</div>
+        <div className="empty-chart">
+          No response-time data recorded yet.
+        </div>
       ) : (
         <ResponsiveContainer width="100%" height="100%">
-          <AreaChart data={points} margin={{ top: 12, right: 12, left: -16, bottom: 0 }}>
-            <defs>
-              <linearGradient id="responseFill" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#a1a1aa" stopOpacity={0.16} />
-                <stop offset="95%" stopColor="#a1a1aa" stopOpacity={0} />
-              </linearGradient>
-            </defs>
+          <LineChart
+            data={points}
+            margin={{ top: 12, right: 12, left: -16, bottom: 0 }}
+          >
+            <CartesianGrid
+              stroke="#202020"
+              vertical={false}
+              strokeDasharray="0"
+            />
 
-            <CartesianGrid stroke="#242424" vertical={false} />
             <XAxis
-              dataKey="time"
-              tick={{ fill: "#737373", fontSize: 11 }}
+              dataKey="timestamp"
+              tickFormatter={formatTime}
+              tick={{ fill: "#777", fontSize: 11 }}
               axisLine={false}
               tickLine={false}
-              minTickGap={35}
+              minTickGap={40}
+              tickMargin={12}
             />
+
             <YAxis
-              tick={{ fill: "#737373", fontSize: 11 }}
+              tick={{ fill: "#777", fontSize: 11 }}
               axisLine={false}
               tickLine={false}
               tickFormatter={(value) => `${value}ms`}
+              width={55}
+              domain={["auto", "auto"]}
             />
+
             <Tooltip
-              contentStyle={{
-                background: "#111111",
-                border: "1px solid #303030",
-                borderRadius: 3,
-                color: "#ededed",
-                fontSize: 12,
+              content={<CustomTooltip />}
+              cursor={{
+                stroke: "#666",
+                strokeWidth: 1,
+                strokeDasharray: "4 4",
               }}
-              formatter={(value) => [`${Number(value).toFixed(1)} ms`, "Response time"]}
             />
-            <Area
-              type="monotone"
+
+            <Line
+              type="linear"
               dataKey="averageResponseTimeMs"
-              stroke="#d4d4d8"
-              strokeWidth={1.6}
-              fill="url(#responseFill)"
+              stroke="#e5e5e5"
+              strokeWidth={1.5}
               dot={false}
-              activeDot={{ r: 3, fill: "#ffffff", stroke: "#111111" }}
+              activeDot={{
+                r: 3,
+                fill: "#fff",
+                stroke: "#111",
+                strokeWidth: 1,
+              }}
+              connectNulls={false}
+              isAnimationActive={false}
             />
-          </AreaChart>
+          </LineChart>
         </ResponsiveContainer>
       )}
     </div>

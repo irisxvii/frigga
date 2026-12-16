@@ -531,3 +531,33 @@
     flex-wrap: wrap;
   }
 }
+
+
+.response-tooltip {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 145px;
+  padding: 13px 15px;
+  background: #151515;
+  border: 1px solid #303030;
+  border-radius: 3px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.response-tooltip span {
+  color: #858585;
+  font-size: 11px;
+}
+
+.response-tooltip strong {
+  color: #ededed;
+  font-size: 14px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.response-tooltip small {
+  color: #777;
+  font-size: 10px;
+}
