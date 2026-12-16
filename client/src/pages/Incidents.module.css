@@ -1,0 +1,314 @@
+
+.page {
+  width: 100%;
+  color: #ededed;
+}
+
+.pageHeading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 34px;
+}
+
+.pageHeading h1 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.6px;
+}
+
+.pageHeading p {
+  margin: 7px 0 0;
+  color: #777;
+  font-size: 13px;
+}
+
+.refreshButton {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 13px;
+  border: 1px solid #303030;
+  border-radius: 6px;
+  background: #111;
+  color: #ccc;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.refreshButton:hover {
+  background: #1a1a1a;
+  border-color: #444;
+}
+
+.refreshButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.section {
+  width: 100%;
+}
+
+.sectionHeading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.sectionHeading h2 {
+  margin: 0;
+  color: #e5e5e5;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.sectionHeading span {
+  color: #777;
+  font-size: 12px;
+}
+
+.incidentList {
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid #303030;
+  border-radius: 7px;
+  background: #090909;
+}
+
+.incidentRow {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 20px 24px;
+  border-bottom: 1px solid #303030;
+  transition: background 0.15s;
+}
+
+.incidentRow:last-child {
+  border-bottom: none;
+}
+
+.incidentRow:hover {
+  background: #101010;
+}
+
+.incidentIcon {
+  display: flex;
+  flex: 0 0 36px;
+  width: 36px;
+  height: 36px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 7px;
+}
+
+.activeIcon {
+  color: #e77b83;
+  background: rgba(231, 123, 131, 0.11);
+}
+
+.resolvedIcon {
+  color: #80b995;
+  background: rgba(128, 185, 149, 0.11);
+}
+
+.incidentDetails {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.monitorHeading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.monitorHeading strong {
+  color: #ededed;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.status {
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.activeStatus {
+  color: #e77b83;
+}
+
+.resolvedStatus {
+  color: #80b995;
+}
+
+.monitorUrl {
+  overflow: hidden;
+  color: #858585;
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.errorDetail {
+  overflow: hidden;
+  margin: 5px 0 0;
+  color: #d78383;
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.incidentTiming {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 7px;
+  text-align: right;
+}
+
+.started,
+.resolvedAt {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.started span,
+.resolvedAt span {
+  color: #777;
+  font-size: 11px;
+}
+
+.started strong,
+.resolvedAt strong {
+  color: #c5c5c5;
+  font-size: 12px;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+.duration {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #aaa;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.activeDuration {
+  color: #d78383;
+}
+
+.message,
+.emptyState,
+.messageError {
+  display: flex;
+  min-height: 220px;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 10px;
+  border: 1px solid #303030;
+  border-radius: 7px;
+  background: #090909;
+  color: #777;
+  font-size: 13px;
+}
+
+.emptyState svg {
+  color: #80b995;
+}
+
+.emptyState strong {
+  color: #ddd;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.emptyState span {
+  color: #777;
+  font-size: 12px;
+}
+
+.messageError {
+  color: #e77b83;
+}
+
+.messageError button {
+  padding: 7px 12px;
+  border: 1px solid #444;
+  border-radius: 5px;
+  background: transparent;
+  color: #ccc;
+  cursor: pointer;
+}
+
+.footnote {
+  margin: 12px 0 0;
+  color: #666;
+  font-size: 11px;
+}
+
+.spinning {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 700px) {
+  .pageHeading {
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .incidentRow {
+    align-items: flex-start;
+    gap: 13px;
+    padding: 18px 14px;
+  }
+
+  .incidentTiming {
+    max-width: 125px;
+  }
+
+  .started strong,
+  .resolvedAt strong {
+    font-size: 11px;
+  }
+
+  .monitorHeading {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 480px) {
+  .incidentRow {
+    flex-wrap: wrap;
+  }
+
+  .incidentDetails {
+    flex-basis: calc(100% - 55px);
+  }
+
+  .incidentTiming {
+    width: 100%;
+    max-width: none;
+    margin-left: 49px;
+    align-items: flex-start;
+    text-align: left;
+  }
+}
