@@ -8,7 +8,6 @@ import Login from "./pages/Login";
 import Register from "./pages/Register";
 import Dashboard from "./pages/Dashboard";
 import Monitors from "./pages/Monitors";
-import Analytics from "./pages/Analytics";
 import Incidents from "./pages/Incidents";
 
 function AppRoutes() {
@@ -36,7 +35,6 @@ function AppRoutes() {
       >
         <Route path="/" element={<Dashboard />} />
         <Route path="/monitors" element={<Monitors />} />
-        <Route path="/analytics" element={<Analytics />} />
         <Route path="/incidents" element={<Incidents />} />
       </Route>
 

@@ -4,7 +4,6 @@ import {
   Activity,
   LayoutDashboard,
   Globe,
-  ChartNoAxesCombined,
   AlertTriangle,
   LogOut,
 } from "lucide-react";
@@ -13,7 +12,6 @@ import { useAuth } from "../../context/AuthContext";
 const navigation = [
   { label: "Overview", path: "/", icon: LayoutDashboard },
   { label: "Monitors", path: "/monitors", icon: Globe },
-  { label: "Analytics", path: "/analytics", icon: ChartNoAxesCombined },
   { label: "Incidents", path: "/incidents", icon: AlertTriangle },
 ];
 
