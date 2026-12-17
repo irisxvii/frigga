@@ -167,7 +167,6 @@ export default function Dashboard() {
         </div>
       </section>
 
-      {/* Key metrics */}
       <section className="overview-metrics">
         <div className="overview-metric">
           <span>Total monitors</span>
@@ -196,7 +195,6 @@ export default function Dashboard() {
         </div>
       </section>
 
-      {/* Response time history */}
       <section className="panel chart-panel">
         <div className="panel-heading">
           <div>

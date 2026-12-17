@@ -22,7 +22,7 @@ export default function Sidebar() {
     <aside className="sidebar">
       <div className="brand">
         <Activity size={21} strokeWidth={1.8} />
-        <span>frigga</span>
+        <span>rigga</span>
       </div>
 
       <div className="workspace-label">Workspace</div>

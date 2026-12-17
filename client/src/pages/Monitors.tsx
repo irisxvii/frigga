@@ -137,13 +137,6 @@ export default function Monitors() {
     `${monitor.name} ${monitor.url}`.toLowerCase().includes(search.toLowerCase())
   );
 
-  // const counts = {
-  //   total: monitors.length,
-  //   operational: monitors.filter((m) => m.state === "operational" && !m.isPaused).length,
-  //   degraded: monitors.filter((m) => m.state === "degraded" && !m.isPaused).length,
-  //   down: monitors.filter((m) => m.state === "down" && !m.isPaused).length,
-  // };
-
   return (
     <div className={styles.page}>
       <div className={styles.pageHeading}>
@@ -160,13 +153,6 @@ export default function Monitors() {
           </button>
         </div>
       </div>
-
-      {/* <div className={styles.monitorSummary}>
-        <div><span>Total monitors</span><strong>{counts.total}</strong></div>
-        <div><span>Operational</span><strong>{counts.operational}</strong></div>
-        <div><span>Degraded</span><strong>{counts.degraded}</strong></div>
-        <div><span>Down</span><strong>{counts.down}</strong></div>
-      </div> */}
 
       {error && <div className={styles.inlineError}>{error}</div>}
 
@@ -188,12 +174,6 @@ export default function Monitors() {
         ) : filtered.length === 0 ? (
           <div className={`${styles.tableMessage} ${styles.emptyState}`}>
             <strong>{search ? "No matching monitors" : "No monitors yet"}</strong>
-
-            {/* {!search && (
-              <button className={`${styles.button} ${styles.buttonPrimary}`} onClick={openCreate}>
-                <Plus size={15} /> Add your first monitor
-              </button>
-            )} */}
           </div>
         ) : (
           <table className={styles.monitorTable}>

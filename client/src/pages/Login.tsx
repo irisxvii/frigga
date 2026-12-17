@@ -32,7 +32,7 @@ export default function Login() {
       <form className="auth-card" onSubmit={handleSubmit}>
         <div className="auth-brand">
           <Activity size={23} />
-          <span>frigga</span>
+          <span>rigga</span>
         </div>
         <h1>Welcome back</h1>
         <p>Sign in to your monitoring workspace.</p>
