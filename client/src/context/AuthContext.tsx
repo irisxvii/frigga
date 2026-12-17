@@ -7,7 +7,6 @@ import {
   type ReactNode,
 } from "react";
 import { getCurrentUser, loginUser, registerUser } from "../api/auth";
-import api from "../api/client";
 
 type AuthContextType = {
   user: any;
