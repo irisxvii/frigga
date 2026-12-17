@@ -1,15 +1,16 @@
-# Frigga - Uptime Monitoring and Incident Management
+# Rigga - Uptime Monitoring and Incident Management
 
-Frigga monitors configured HTTP and HTTPS endpoints, records check results, and tracks service incidents. It gives users a dashboard for service status, uptime, and response-time history.
+Rigga monitors configured HTTP and HTTPS endpoints, records check results, and tracks service incidents. It gives users a dashboard for service status, uptime, and response-time history.
 
 ## Features and Functionality
 
-- Register and sign in with email and password; authenticated API requests use JWT bearer tokens.
-- Create, edit, pause or resume, and delete endpoint monitors. Configure check interval (1, 5, or 15 minutes), expected HTTP status, and request timeout.
-- View monitor state and last response time, plus dashboard uptime and response-time analytics for the last 24 hours or 7 days.
-- Review recent incidents, including active or resolved state, start time, duration, and recorded error.
-- The background scheduler checks due, unpaused monitors. A check matching the configured HTTP status marks the monitor operational; failures mark it degraded, then down after three consecutive failures. Down monitors receive an incident, which is resolved after a successful check.
-
+- **Authentication:** Secure email/password login with JWT-based API access.
+- **Monitor Management:** Add, edit, pause, resume, and delete HTTP/HTTPS monitors.
+- **Configurable Checks:** Set check intervals (1, 5, or 15 minutes), expected HTTP status codes, and request timeouts.
+- **Live Service Health:** Track operational, degraded, and down states with response times.
+- **Uptime Analytics:** View uptime, response-time trends, and check activity over 24 hours or 7 days.
+- **Incident Tracking:** Automatically detect outages, record errors, and resolve incidents when services recover.
+- **Automated Monitoring:** A background scheduler checks due monitors and marks services down after three consecutive failures.
 
 ## Technologies Used
 
@@ -40,7 +41,7 @@ Prerequisites: Node.js with npm, and a reachable MongoDB instance.
 
    ```sh
    cd server
-   npm ci
+   npm i
    cp .env.example .env
    ```
 
@@ -48,17 +49,17 @@ Prerequisites: Node.js with npm, and a reachable MongoDB instance.
 
    | Variable | Value |
    |---|---|
-   | `MONGODB_URI` | `<your MongoDB connection URI>` (required) |
-   | `JWT_SECRET` | `<your local signing secret>` (required) |
-   | `PORT` | `<port>` (optional; defaults to `5000`) |
-   | `JWT_EXPIRES_IN` | `<JWT duration>` (optional; defaults to `1d`) |
+   | `MONGODB_URI` | `<your MongoDB connection URI>` |
+   | `JWT_SECRET` | `<your local signing secret>`|
+   | `PORT` | `<port>` (optional) |
+   | `JWT_EXPIRES_IN` | `<JWT duration>` (optional) |
    | `NODE_ENV` | development |
 
 4. In another terminal, install client dependencies:
 
    ```sh
    cd client
-   npm ci
+   npm i
    ```
 
 The client uses `http://localhost:5000/api` by default. To use a different API base URL, set `VITE_API_URL` in the client environment before starting Vite.
@@ -83,11 +84,32 @@ With the default Vite and backend ports, open the client at `http://localhost:51
 
 ## Screenshots
 <img width="1845" height="940" alt="image" src="https://github.com/user-attachments/assets/be13fa9a-d72f-4778-ad2b-74606eb50d95" />
+<br> *Displays service health, uptime, average response time, response-time trends, and check activity*
+
 <img width="1863" height="942" alt="image" src="https://github.com/user-attachments/assets/9cd031f9-9f8b-40be-bf85-3421b6fd6b63" />
+<br> *View configured monitors, check their status and response times, and add, edit, pause, resume, or delete monitors*
+
 <img width="1862" height="935" alt="image" src="https://github.com/user-attachments/assets/727c7ee6-e22c-4ba7-ade4-ae24f6fbbdfc" />
+<br> *View detected incidents, affected monitors, failure details, start times, and incident duration*
 
 
 ## AI Development Experience - Code0
 - Used Code0 to review URL validation for SSRF risks. It verified private IP blocking, DNS pinning and redirect protection, and identified an IPv6 handling issue. Reviewed findings manually.
 - Reviewed analytics calculations and aggregation logic. Identified issues involving monitor deletion, incident duration and time-period calculations. Fixed em all! 
 - Used Code0 to inspect the monitor and incident APIs for potential edge cases, including invalid monitor IDs, deletion of monitors with associated records, and incident consistency. I reviewed the suggested issues against the controllers and database models and used them to guide further testing.
+
+## Testing
+
+The application was manually tested using Postman, the browser, and MongoDB.
+
+| Area | Test Scenarios |
+|---|---|
+| Authentication | Registration, login, invalid credentials |
+| Monitors | Create, edit, pause, resume, and delete |
+| Validation | Invalid URLs, missing fields, and invalid IDs |
+| Authorization | Protected routes and monitor ownership |
+| Monitoring | Successful checks, timeouts, and failed responses |
+| Incidents | Incident creation after consecutive failures and resolution after recovery |
+| Analytics | Uptime, response-time, and incident calculations |
+
+Verified API responses, database updates, and error handling during testing.
